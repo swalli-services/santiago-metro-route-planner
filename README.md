@@ -44,9 +44,6 @@ Aplicacion en Java para modelar la red del Metro de Santiago como un grafo y cal
 |       |-- vias.txt
 |       |-- posiciones.txt
 |       `-- metro.png
-`-- informe/
-    |-- defensa_proyecto.tex
-    `-- MatiasNahuelanca_SebastianPerez_P1.pdf
 ```
 
 La carpeta `fuente/bin/` se genera al compilar y no deberia subirse al repositorio.
