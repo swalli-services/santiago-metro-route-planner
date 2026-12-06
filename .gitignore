@@ -1,4 +1,4 @@
-﻿# Java
+ï»¿# Java
 *.class
 *.jar
 *.war
@@ -39,3 +39,12 @@ Thumbs.db
 # Generated Copilot toolbox metadata
 .github/copilot-toolbox-mcp-skills-awareness.md
 .github/copilot-instructions.md
+
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo

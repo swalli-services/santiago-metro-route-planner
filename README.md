@@ -1,118 +1,37 @@
-﻿# Rutas Metro Santiago
+# Santiago Metro Route Planner
 
-Aplicacion en Java para modelar la red del Metro de Santiago como un grafo y calcular rutas entre estaciones. El proyecto permite buscar recorridos por menor tiempo de viaje o por menor cantidad de transbordos, tanto desde consola como desde una interfaz grafica hecha con Swing.
+A Java graph application that finds routes through a static model of Santiago's Metro. Supports console interaction and a Swing map with zoom and simulated station/track failures.
 
-## Que hace
+**Status:** working educational application. The bundled network and travel times are static examples, not live transit information.
 
-- Carga estaciones, conexiones, tiempos de viaje y posiciones desde archivos de texto.
-- Representa cada estacion de una linea como un nodo del grafo; por ejemplo, `L1 - BAQUEDANO` y `L5 - BAQUEDANO` son nodos distintos.
-- Genera automaticamente transbordos entre estaciones con el mismo nombre y distinta linea.
-- Calcula rutas optimas usando una cola de prioridad.
-- Permite elegir entre dos criterios de busqueda:
-  - Menor tiempo total de viaje.
-  - Menor cantidad de transbordos, usando el tiempo como desempate.
-- Incluye una interfaz grafica con mapa, seleccion de origen/destino, zoom y simulacion de fallas en estaciones o tramos.
+## Algorithms
 
-## Conocimientos aplicados
+Stations on different lines are separate vertices, even when their names match. The loader builds adjacency lists and transfer edges. Priority-queue searches minimize travel time or compare transfer count first and travel time second. Model classes separate nodes, edges and route results from CLI and Swing presentation.
 
-- Teoria de grafos: nodos, aristas, pesos, lista de adyacencia y rutas optimas.
-- Algoritmos de busqueda de caminos minimos con prioridad, basado en Dijkstra.
-- Programacion orientada a objetos en Java.
-- Estructuras de datos de Java: `HashMap`, `HashSet`, `ArrayList`, `TreeSet` y `PriorityQueue`.
-- Lectura y procesamiento de archivos `.txt`.
-- Manejo de recursos para ejecucion: imagenes y archivos de datos.
-- Desarrollo de interfaz grafica con Swing y AWT.
-- Automatizacion de compilacion y ejecucion con Makefile.
+## Compile and run on Windows
 
-## Estructura del proyecto
+Requires JDK 8+; validated with JDK 21. No external libraries are needed.
 
-```text
-.
-|-- README.md
-|-- .gitignore
-|-- fuente/
-|   |-- Makefile
-|   |-- README.md
-|   `-- src/
-|       |-- Main.java
-|       |-- InterfazMetro.java
-|       |-- Grafo.java
-|       |-- Nodo.java
-|       |-- Arista.java
-|       |-- Ruta.java
-|       |-- estaciones.txt
-|       |-- vias.txt
-|       |-- posiciones.txt
-|       `-- metro.png
-```
-
-La carpeta `fuente/bin/` se genera al compilar y no deberia subirse al repositorio.
-
-## Datos usados
-
-- `estaciones.txt`: contiene 143 registros de estaciones por linea.
-- `vias.txt`: contiene 153 conexiones entre estaciones y sus tiempos estimados.
-- `posiciones.txt`: contiene 126 coordenadas para ubicar estaciones en el mapa de la interfaz grafica.
-- `metro.png`: imagen usada como fondo del mapa.
-
-Los archivos aceptan campos separados por coma o punto y coma, segun el caso. Las estaciones se normalizan internamente a mayusculas para facilitar la busqueda.
-
-## Requisitos
-
-- Java JDK 8 o superior.
-- `make` para usar el Makefile incluido.
-
-No se utilizan librerias externas.
-
-## Como ejecutar
-
-Todos los comandos se ejecutan desde la carpeta `fuente`.
-
-```bash
+```powershell
 cd fuente
-make compile
-```
-
-Ejecutar version por consola:
-
-```bash
-make run
-```
-
-Ejecutar interfaz grafica:
-
-```bash
-make run-gui
-```
-
-Limpiar archivos generados:
-
-```bash
-make clean
-```
-
-## Ejecucion manual sin Makefile
-
-Desde la carpeta `fuente`:
-
-```bash
-mkdir bin
+New-Item -ItemType Directory -Path bin -Force
 javac -encoding UTF-8 -d bin src/*.java
-copy src\estaciones.txt bin\estaciones.txt
-copy src\vias.txt bin\vias.txt
-copy src\posiciones.txt bin\posiciones.txt
-copy src\metro.png bin\metro.png
+Copy-Item src/*.txt bin
+Copy-Item src/metro.png bin
 cd bin
 java Main
-```
-
-Para abrir la interfaz grafica manualmente:
-
-```bash
+# Or open the graphical interface:
 java InterfazMetro
 ```
 
-## Autores
+Run from `fuente/bin` because resource loading uses the current directory. The supplied Makefile contains Windows command syntax; it is not a portable Unix Makefile.
 
-- Matias Nahuelanca
-- Sebastian Perez
+## Example and verification
+
+The supplied data returned 10 minutes and zero transfers from L1 BAQUEDANO to L1 LOS HEROES, and 10 minutes/one transfer from L1 BAQUEDANO to L5 PLAZA DE ARMAS with the transfer-first search. These are deterministic dataset results, not real-time estimates.
+
+`fuente/src/` contains six Java classes, station/connection/position text files and the map image. Future work: portable resource loading, automated algorithm regression tests and documented map asset provenance. Existing coauthor credits are retained; no new license is granted for the map or source.
+
+Authors credited in the original repository: Matías Nahuelanca and Sebastián Pérez.
+
+[Spanish guide](README.es.md)
