@@ -1,5 +1,7 @@
 # Santiago Metro Route Planner
 
+![Running Swing map interface](docs/screenshots/map.png)
+
 A Java graph application that finds routes through a static model of Santiago's Metro. Supports console interaction and a Swing map with zoom and simulated station/track failures.
 
 **Status:** working educational application. The bundled network and travel times are static examples, not live transit information.
